@@ -15,6 +15,7 @@ import { playIntro, revealOnScroll, trackScroll } from './animations'
 import SelfProj, { SELF_PROJECT } from './Selfproj.jsx'
 import MoneyPlan, { MONEY_PROJECT } from './Moneyplan.jsx'
 import CwmDetails, { CWM_PROJECT } from './Cwm.jsx'
+import cocinaImg from '../photos/res.jpg'
 
 
 /* ---- JS: DATA object (all your content lives here) ---- */
@@ -31,6 +32,7 @@ import CwmDetails, { CWM_PROJECT } from './Cwm.jsx'
          role:      'One line: what YOU built'
          challenge: 'One line: the hardest technical thing and how you solved it'
       The cards below show each of these automatically when present.
+   3. (done) DATA.websites: Cocina Artesana has its live URL.
    ------------------------------------------------------------------ */
 const DATA = {
   name: 'Kristine Mae D. Regidor',
@@ -70,6 +72,21 @@ const DATA = {
     },
   ],
 
+  /* Websites I built. Same card look as Projects, but no Details popup.
+     Add more by copying one block. Leave link/repo '' to hide that button.
+     Leave the array [] to hide the whole section.
+     Image: imported at the top from ../photos/res.jpg. */
+  websites: [
+    {
+      title: 'Cocina Artesana',
+      desc: 'A single-page website for a craft kitchen in Zamboanga City, featuring the dish menu with photos and prices.',
+      image: cocinaImg,
+      tags: ['React', 'Vite', 'CSS'],
+      link: 'https://businessrestaurantweb.vercel.app/',
+      repo: 'https://github.com/krissstine/businessrestaurantweb',
+    },
+  ],
+
   /* Only list what you can show work for. Add a "Mobile & Desktop" group
      back once you have a project (e.g. a small Tauri/Electron app) on the page. */
   stack: [
@@ -104,6 +121,7 @@ const DATA = {
 const NAV = [
   ['about', 'About'],
   ['projects', 'Projects'],
+  ['websites', 'Websites'],
   ['stack', 'Tech Stack'],
   ['background', 'Background'],
   ['contact', 'Contact'],
@@ -290,6 +308,42 @@ function App() {
             ))}
           </div>
         </Section>
+
+        {/* HTML: WEBSITES (same cards as projects, no Details popup) */}
+        {DATA.websites.length > 0 && (
+          <Section id="websites" eyebrow="Live builds" title="Websites">
+            <div className="grid two">
+              {DATA.websites.map((w) => (
+                <article key={w.title} className="card glass hover">
+                  {w.image ? (
+                    <img className="thumb-img" src={w.image} alt={w.title} />
+                  ) : (
+                    <div className="thumb" />
+                  )}
+                  <h3>{w.title}</h3>
+                  <p>{w.desc}</p>
+
+                  <div className="chips">
+                    {w.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+                  </div>
+
+                  <div className="card-actions">
+                    {w.link && (
+                      <a className="btn-view" href={w.link} target="_blank" rel="noopener noreferrer">
+                        Live site <span className="arrow">→</span>
+                      </a>
+                    )}
+                    {w.repo && (
+                      <a className="btn-view" href={w.repo} target="_blank" rel="noopener noreferrer">
+                        Code <span className="arrow">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Section>
+        )}
 
         {/* HTML: TECH STACK */}
         <Section id="stack" eyebrow="Tools I use" title="Tech Stack">
