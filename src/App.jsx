@@ -78,7 +78,7 @@ const DATA = {
      Image: imported at the top from ../photos/res.jpg. */
   websites: [
     {
-      title: 'Cocina Artesana',
+      title: 'Cocina de Zamboanga',
       desc: 'A single-page website for a craft kitchen in Zamboanga City, featuring the dish menu with photos and prices.',
       image: cocinaImg,
       tags: ['React', 'Vite', 'CSS'],
