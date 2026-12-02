@@ -136,7 +136,6 @@ export const SELF_PROJECT = {
     'VS Code',
     'Environment variables (.env)',
     'GitHub Copilot',
-    'BLACKBOX AI',
     'Claude Code',
   ],
 
