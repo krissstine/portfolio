@@ -14,6 +14,7 @@ import './Details.css'
 import { playIntro, revealOnScroll, trackScroll } from './animations'
 import SelfProj, { SELF_PROJECT } from './Selfproj.jsx'
 import MoneyPlan, { MONEY_PROJECT } from './Moneyplan.jsx'
+import StackSnap, { STACKSNAP_PROJECT } from './Stacksnap.jsx'
 import CwmDetails, { CWM_PROJECT } from './Cwm.jsx'
 import cocinaImg from '../photos/res.jpg'
 
@@ -24,27 +25,28 @@ import cocinaImg from '../photos/res.jpg'
 
    TO DO (fill these in so the page shows evidence, not just claims):
    1. (done) DATA.github is set and shows in the header + contact
-   2. In Selfproj.jsx / Cwm.jsx / Moneyplan.jsx, inside each *_PROJECT
-      object, add:
+   2. In Selfproj.jsx / Cwm.jsx / Moneyplan.jsx / Stacksnap.jsx, inside
+      each *_PROJECT object, add:
          link:      'https://your-live-site-url'
          repo:      'https://github.com/you/your-repo'
          problem:   'One line: what problem it solves'
          role:      'One line: what YOU built'
          challenge: 'One line: the hardest technical thing and how you solved it'
       The cards below show each of these automatically when present.
+      (Stacksnap.jsx has link and role set; add repo when ready.)
    3. (done) DATA.websites: Cocina Artesana has its live URL.
    ------------------------------------------------------------------ */
 const DATA = {
   name: 'Kristine Mae D. Regidor',
   role: 'Full-Stack Web Developer',
   photo: '/kristine.jpg',   // put your photo in the /public folder with this exact name
-  tagline: 'I build and ship full-stack web apps: React frontends, REST APIs, databases, auth, and deployment.',
+  tagline: 'I build and ship full-stack web apps: React and Next.js frontends, REST APIs, databases, auth, and deployment.',
   bio: [
     'I take products from plan to launch: scoping, UI design, front end, back end, admin dashboards, and getting them live for real users.',
   ],
   skills: [
     'Full-Stack Web Development',
-    'React & Vite',
+    'React, Next.js & Vite',
     'REST APIs & Databases',
     'Authentication & Admin Dashboards',
     'Git & GitHub',
@@ -56,11 +58,16 @@ const DATA = {
 
   /* Each project keeps ALL of its content in its own file:
      Selfproj.jsx (Self-Attendance), Cwm.jsx (CommunityCleanUp),
-     Moneyplan.jsx (Money Planner). Lead project goes first. */
+     Moneyplan.jsx (Money Planner), Stacksnap.jsx (StackSnap).
+     Lead project goes first. */
   projects: [
     {
-      ...SELF_PROJECT,   // title, desc, tags, image, link, repo, problem, role, challenge
-      Details: SelfProj, // the popup content
+      ...STACKSNAP_PROJECT,  // title, desc, tags, image, link, repo, problem, role, challenge
+      Details: StackSnap,    // the popup content
+    },
+    {
+      ...SELF_PROJECT,
+      Details: SelfProj,
     },
     {
       ...CWM_PROJECT,
@@ -90,8 +97,8 @@ const DATA = {
   /* Only list what you can show work for. Add a "Mobile & Desktop" group
      back once you have a project (e.g. a small Tauri/Electron app) on the page. */
   stack: [
-    { group: 'Frontend (Web)', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vite', 'Tailwind CSS'] },
-    { group: 'Backend & Database', items: ['Node.js', 'Express', 'REST APIs', 'MySQL', 'PostgreSQL', 'MongoDB'] },
+    { group: 'Frontend (Web)', items: ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vite', 'Tailwind CSS'] },
+    { group: 'Backend & Database', items: ['Node.js', 'Express', 'Next.js Server Actions', 'REST APIs', 'MySQL', 'PostgreSQL', 'Neon', 'MongoDB'] },
     { group: 'DevOps & Tools', items: ['Git', 'GitHub', 'Docker', 'Postman', 'Figma', 'VS Code', 'Render', 'Vercel'] },
   ],
 
