@@ -18,7 +18,8 @@ const STACKSNAP_IMG = Object.values(stacksnapFiles)[0]?.default || null
    photos/stacksnapswimlane.png. It shows up automatically. If no file exists,
    only the link shows, so the build never breaks.
    Leave the link as '' to hide this section until the diagram is ready. */
-const STACKSNAP_SWIMLANE_LINK = ''
+const STACKSNAP_SWIMLANE_LINK =
+  'https://drive.google.com/file/d/1Od0kuEqM9u9lPJbn-8u8vHBMILdjXGAw/view?usp=sharing'
 
 const stacksnapSwimlaneFiles = import.meta.glob('../photos/stacksnapswimlane*.png', { eager: true })
 const STACKSNAP_SWIMLANE_IMG = Object.values(stacksnapSwimlaneFiles)[0]?.default || null
@@ -26,7 +27,8 @@ const STACKSNAP_SWIMLANE_IMG = Object.values(stacksnapSwimlaneFiles)[0]?.default
 /* ---- SYSTEM DOCUMENTATION ----
    Link: the process narrative PDF on Google Drive (set sharing to
    "Anyone with the link"). Leave as '' to hide this section. */
-const STACKSNAP_DOCS_LINK = ''
+const STACKSNAP_DOCS_LINK =
+  'https://drive.google.com/drive/folders/1FEaPPH-wa9jxt0b2uh9A6h9T4LuQ-reo?usp=sharing'
 
 /* ---- DATA: everything about StackSnap ---- */
 export const STACKSNAP_PROJECT = {
